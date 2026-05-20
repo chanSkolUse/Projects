@@ -1,0 +1,197 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace PersonApp
+{
+    public partial class Menu : Form
+    {
+        public Menu()
+        {
+            InitializeComponent();
+        }
+        Person person;
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string name = txtName.Text;
+            string address = txtAddress.Text;
+            string ageTxt = txtAge.Text;
+
+            int age = 0;
+
+            bool validName = validateName(name);
+            bool validAddress = validateAddress(address);
+            bool validAge = validateAge(ageTxt, age);
+
+            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(address) || string.IsNullOrWhiteSpace(ageTxt)) {
+                invalidName.Text = "Name must not be empty";
+                invalidAddress.Text = "Adress must not be empty";
+                invalidAge.Text = "Age must not be empty";
+            }
+            else if (string.IsNullOrWhiteSpace(name))
+            {
+                invalidName.Text = "Name must not be empty";
+            } 
+            else if (string.IsNullOrWhiteSpace(address))
+            {
+                invalidAddress.Text = "Adress must not be empty";
+            }
+            else if (string.IsNullOrWhiteSpace(ageTxt))
+            {
+                invalidAge.Text = "Age must not be empty";
+            } 
+            else if (!validName) {
+                invalidName.Text = "Invalid address: Please enter a valid address";
+            }
+            else if (!validAddress)
+            {
+                invalidAddress.Text = "Invalid address: Please enter a valid address";
+            }
+            else if (!validAge)
+            {
+                    txtAge.Clear();
+                    invalidAge.Text = "Invalid age: Please enter a valid age";
+            
+            }
+            else
+                {
+                    age = int.Parse(ageTxt);
+                    person = new Person(name, address, age);
+                    listBox1.Items.Add(person.getDetails());
+                    invalidName.Text = " ";
+                    invalidAddress.Text = " ";
+                    invalidAge.Text = " ";
+                }
+            
+          
+            
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            string name = txtName.Text;
+            string address = txtAddress.Text;
+            string ageTxt = txtAge.Text;
+            string studentIDI = txtStudentID.Text;
+
+            int age = 0;
+            int studentID = 0;
+
+            bool validName = validateName(name);
+            bool validAddress = validateAddress(address);
+            bool validAge = validateAge(ageTxt, age);
+            bool validID = validateID(studentIDI, studentID);
+
+
+            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(address) || string.IsNullOrWhiteSpace(ageTxt))
+            {
+                invalidName.Text = "Name must not be empty";
+                invalidAddress.Text = "Adress must not be empty";
+                invalidAge.Text = "Age must not be empty";
+            }
+            else if (string.IsNullOrWhiteSpace(name))
+            {
+                invalidName.Text = "Name must not be empty";
+            }
+            else if (string.IsNullOrWhiteSpace(address))
+            {
+                invalidAddress.Text = "Adress must not be empty";
+            }
+            else if (string.IsNullOrWhiteSpace(ageTxt))
+            {
+                invalidAge.Text = "Age must not be empty";
+            }
+            else if (!validName)
+            {
+                invalidName.Text = "Invalid address: Please enter a valid address";
+            }
+            else if (!validAddress)
+            {
+                invalidAddress.Text = "Invalid address: Please enter a valid address";
+            }
+            else if (!validAge)
+            {
+                txtAge.Clear();
+                invalidAge.Text = "Invalid age: Please enter a valid age";
+
+            }
+            else if (!validID)
+            {
+                txtStudentID.Clear();
+                invalidID.Text = "Invalid ID: Please enter a valid ID";
+            }
+            else
+            {
+                age = int.Parse(ageTxt);
+                studentID = int.Parse(studentIDI);
+                Student student = new Student(name, address, age, studentID);
+                listBox1.Items.Add(student.getDetails());
+                invalidName.Text = " ";
+                invalidAddress.Text = " ";
+                invalidAge.Text = " ";
+            }
+
+           
+        }
+
+        public bool validateName(string name) {
+            string pattern = @"^[A-Z][a-zA-Z '.-]*[A-Za-z]$";
+
+            if (!Regex.IsMatch(name, pattern)) {
+                txtName.Clear();
+                return false;
+            }
+            return true;
+
+        }
+
+        public bool validateAge(string ageTxt, int age)
+        {
+
+            if (!int.TryParse(ageTxt, out age))
+            {
+                return false;
+            }
+
+            if (age <= 0 || age >= 100)
+            {
+                return false;
+            }
+            else {
+                return true;
+            }
+
+        }
+
+        public bool validateID(String studentIDI, int studentID) {
+
+            if (!int.TryParse(studentIDI, out studentID))
+            {
+                return false;
+            }
+            return true;
+
+        }
+        public bool validateAddress(string address)
+        {
+            if (string.IsNullOrWhiteSpace(address) && address.All(char.IsLetter) && string.IsNullOrWhiteSpace(address) && address.All(char.IsLetter))
+            {
+                txtAddress.Clear();
+                return false;
+            }
+            return true;
+        }
+
+    }
+}

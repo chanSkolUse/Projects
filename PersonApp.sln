@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PersonApp
+{
+    internal class Student : Person {
+        private int studentID;
+
+
+        public Student(string name, string address, int age, int StudentID) : base(name, address, age)
+        {
+            studentID = StudentID;
+        }
+
+        public int StudentID {
+            get { return this.studentID; }  
+        }
+
+        public override string getDetails()
+        {
+            return Name + " | " + Address + " | " + Age + " | " + StudentID;
+        }
+    }
+}
